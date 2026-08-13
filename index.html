@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MovementLab — Movement Training</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>MOVEMENT</span>LAB
+        </div>
+
+        <div class="menu">
+
+            <button class="menu-btn active">
+                🏃 Movement Training
+            </button>
+
+            <button class="menu-btn">
+                🏆 Records
+            </button>
+
+            <button class="menu-btn">
+                📊 Statistics
+            </button>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="status">
+                <span></span>
+                SYSTEM READY
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header>
+
+            <div>
+
+                <h1>Movement Training</h1>
+
+                <p>
+                    Treine mudanças rápidas de direção.
+                </p>
+
+            </div>
+
+
+            <div class="best-score">
+
+                <small>BEST SCORE</small>
+
+                <strong id="bestScore">
+                    0
+                </strong>
+
+            </div>
+
+        </header>
+
+
+        <section class="game-panel">
+
+
+            <div class="stats">
+
+                <div class="stat">
+
+                    <span>SCORE</span>
+
+                    <strong id="score">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <span>ACCURACY</span>
+
+                    <strong id="accuracy">
+                        100%
+                    </strong>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <span>HITS</span>
+
+                    <strong id="hits">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <span>MISSES</span>
+
+                    <strong id="misses">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <span>COMBO</span>
+
+                    <strong id="combo">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="gameArea"
+                class="game-area"
+            >
+
+
+                <div
+                    id="startScreen"
+                    class="start-screen"
+                >
+
+                    <div class="movement-icon">
+                        ⇆
+                    </div>
+
+                    <h2>
+                        MOVEMENT TEST
+                    </h2>
+
+                    <p>
+                        Pressione a direção mostrada o mais rápido possível.
+                    </p>
+
+
+                    <div class="key-preview">
+
+                        <div>A</div>
+
+                        <div>D</div>
+
+                    </div>
+
+
+                    <button
+                        id="startBtn"
+                        class="start-btn"
+                    >
+                        START TRAINING
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="waitingScreen"
+                    class="waiting hidden"
+                >
+
+                    <span>
+                        PREPARE
+                    </span>
+
+                    <p>
+                        Aguarde o comando...
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="commandScreen"
+                    class="command-screen hidden"
+                >
+
+                    <div
+                        id="command"
+                        class="command"
+                    >
+                        A
+                    </div>
+
+                    <p>
+                        PRESS KEY
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="feedback"
+                    class="feedback hidden"
+                >
+
+                    <strong id="feedbackText">
+                        PERFECT
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <section class="settings">
+
+
+            <div class="setting">
+
+                <label>
+                    DURAÇÃO
+                </label>
+
+                <select id="duration">
+
+                    <option value="30">
+                        30 segundos
+                    </option>
+
+                    <option value="60" selected>
+                        60 segundos
+                    </option>
+
+                    <option value="120">
+                        120 segundos
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="setting">
+
+                <label>
+                    DIFICULDADE
+                </label>
+
+                <select id="difficulty">
+
+                    <option value="normal">
+                        Normal
+                    </option>
+
+                    <option value="fast">
+                        Fast
+                    </option>
+
+                    <option value="insane">
+                        Insane
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="setting">
+
+                <label>
+                    TECLAS
+                </label>
+
+                <select id="keyMode">
+
+                    <option value="ad" selected>
+                        A / D
+                    </option>
+
+                    <option value="wasd">
+                        W / A / S / D
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <div
+            id="result"
+            class="result hidden"
+        >
+
+            <div class="result-box">
+
+                <span>
+                    TRAINING COMPLETE
+                </span>
+
+
+                <h2 id="finalScore">
+                    0
+                </h2>
+
+
+                <div class="result-stats">
+
+                    <div>
+
+                        <small>
+                            SCORE
+                        </small>
+
+                        <strong id="resultScore">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <small>
+                            ACCURACY
+                        </small>
+
+                        <strong id="resultAccuracy">
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <small>
+                            BEST COMBO
+                        </small>
+
+                        <strong id="resultCombo">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="restartBtn"
+                    class="start-btn"
+                >
+                    PLAY AGAIN
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
